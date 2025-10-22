@@ -1,0 +1,23 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: dockerfile
+            target: release
+        ports:
+            - "3000:3000"
+        volumes:
+            - .:/usr/src/app
+        environment:
+            - NODE_ENV=development
+        depends_on:
+            - postgres
+    postgres:
+        image: postgres:17
+        container_name: bun-auth-postgres
+        environment:
+            POSTGRES_USER: docker
+            POSTGRES_PASSWORD: docker
+            POSTGRES_DB: auth
+        ports:
+            - "5433:5432"
